@@ -17,8 +17,10 @@ Detyra2/
 ├── 2_sat/d2_sat.py
 ├── 3_killer_sudoku/d3_killer_sudoku.py
 └── 4_torso/
+    ├── README.md  (overview of Task 4)
     ├── easy/      (small graph, main result, has its own README)
-    └── medium/    (medium graph, extra experiment)
+    ├── medium/    (medium graph)
+    └── hard/      (large graph)
 ```
 
 ## Requirements
@@ -107,9 +109,10 @@ reference point (n, n).
 
 - **Methods:** LNS (ruin & recreate) in C++ with bitsets, and min-conflicts over the whole ordering with "breakout"
   weights, run in parallel with repeated time-sliced attempts. Every improvement is verified before it is saved.
-- **Small graph (`easy/`, n = 1357):** score **−1,829,921** with 16 vectors (widths 0–15).
-- **Medium graph (`medium/`, n = 1399):** score −1,606,894 with 20 vectors. This is an extra experiment; the full-graph
-  treewidth point (width 278) dominates it and was not improved further.
+- **Small graph (`easy/`, n = 1357):** score **-1,829,921** with 16 vectors (widths 0-15).
+- **Medium graph (`medium/`, n = 1399):** score **-1,729,295** with 20 vectors. The graph has 507 pairs of true twins;
+  moving twins together lowered the full-graph width from 259 to 221.
+- **Large graph (`hard/`, n = 2426):** score **-5,231,851** with 20 vectors, from about 17 minutes of LNS.
 
 ```bash
 cd 4_torso/easy
@@ -118,7 +121,8 @@ STALL=100000 BR=100 SLICE=5 ./mcp easy.gr small-graph.json new.json 60 1 14   # 
 python3 verify.py small-graph.json                                             # expected score: -1829921
 ```
 
-The scores were computed locally with two independent implementations (`verify.py` and `official_like.py`, which
-follows the official UDP logic). The solution was not submitted to the ESA platform: registration returned
-`[Errno 111] Connection refused`, and the SpOC 3 competition ended in 2024. The scores are therefore local results,
-not leaderboard positions. See `4_torso/easy/README.md` for the full description, results table and file list.
+The small-graph score was computed locally with two independent implementations (`verify.py` and `official_like.py`,
+which follows the official UDP logic); the medium and large scores with the `official_like` script of their folder.
+The solutions were not submitted to the ESA platform: registration returned `[Errno 111] Connection refused`, and the
+SpOC 3 competition ended in 2024. The scores are therefore local results, not leaderboard positions.
+See `4_torso/README.md` for an overview and `4_torso/easy/README.md` for the full description of the small instance.
