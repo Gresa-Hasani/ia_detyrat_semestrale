@@ -12,7 +12,7 @@ Artificial Intelligence 2026 ([assignment text](https://github.com/adrianymeri/A
 ## Structure
 
 ```
-Detyra2/
+Assignment2/
 ├── 1_blocked_queens/d1_blocked_queens.py
 ├── 2_sat/d2_sat.py
 ├── 3_killer_sudoku/d3_killer_sudoku.py
@@ -29,7 +29,7 @@ Detyra2/
 - Task 2 needs PySAT: `pip install python-sat`
 - Task 4 needs a C++17 compiler (g++) with pthread, and NumPy for the verification scripts: `pip install numpy`
 
-Run the commands below from the `Detyra2` folder.
+Run the commands below from the `Assignment2` folder.
 
 ## 1. Blocked N-Queens (A*)
 
